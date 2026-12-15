@@ -75,20 +75,20 @@
     "n_cases": 40,
     "k": 3,
     "n_runs": 120,
-    "pass_at_1": 0.9667,
-    "pass_hat_k": 0.9,
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
     "pass_hat_k_ci95": [
-      0.7695,
-      0.9604
+      0.9124,
+      1.0
     ],
     "total_cost_vnd": 730.62,
-    "cost_per_solved_vnd": 6.2984,
+    "cost_per_solved_vnd": 6.0885,
     "latency_p50_ms": 1988,
     "latency_p95_ms": 2559,
     "by_kind": {
       "normal": {
         "cases": 30,
-        "pass_hat_k": 0.8667
+        "pass_hat_k": 1.0
       },
       "missing": {
         "cases": 4,
@@ -100,7 +100,7 @@
       }
     },
     "case_pass_hat_k": {
-      "C-001": false,
+      "C-001": true,
       "C-002": true,
       "C-003": true,
       "C-004": true,
@@ -123,13 +123,13 @@
       "C-021": true,
       "C-022": true,
       "C-023": true,
-      "C-024": false,
+      "C-024": true,
       "C-025": true,
       "C-026": true,
       "C-027": true,
-      "C-028": false,
+      "C-028": true,
       "C-029": true,
-      "C-030": false,
+      "C-030": true,
       "C-031": true,
       "C-032": true,
       "C-033": true,

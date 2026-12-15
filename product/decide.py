@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính tiền; model chỉ hỗ trợ diễn giải (ST2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -41,10 +41,10 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    # ST2: số tiền và quyền duyệt do quy tắc nghiệp vụ quyết định, không do model.
+    amount = cap
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval,
+            "reason": f"Theo {knowledge['policy_id']}: trễ {late} ngày, còn được bồi thường {amount} VND.",
+            "proposal": proposal}
