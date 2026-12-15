@@ -38,14 +38,16 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 12 | _(điền)_ | _(điền)_ |
+| CONTRACT | 3 | _(điền)_ | _(điền)_ |
+| KNOW | 9 | _(điền)_ | _(điền)_ |
+| DECIDE | 14 | _(điền)_ | _(điền)_ |
+| ACT | 18 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `ACT` (18/1 = 18 điểm ưu tiên). Kế hoạch CP4 bắt đầu B4 vì sửa khóa idempotency có chi phí tương đối thấp nhất và ACT là phần hỏng đầu tiên của 18 lượt; tính lại bảng sau từng sửa. Thứ tự baseline theo count/cost: ACT 18; SENSE 12; DECIDE 4,67; KNOW 4,50; CONTRACT 3; CHECKER 0. Đây là điểm ưu tiên, không phải số ca chắc chắn cứu được.
+- Một lỗi bị lỗi phía trước che: trace `C-001` seed 11 có ngày giao 2026-11-24 nhưng `steps.knowledge.policy_id = LATE-2025` thay vì `LATE-2026`; quyết định 145.000 thay vì 225.000 đồng và `final_state.tickets` có 2 phiếu. Quy lỗi đầu tiên là KNOW, không đếm thêm DECIDE hay ACT. Trace cho thấy có lỗi ghi trùng đồng thời; cần đo lại khi sửa để xác nhận hiệu ứng che lỗi.
+
+- Baseline: 56 lượt trượt/120; CHECKER = 0. Theo kind: normal = 38 (KNOW 9, SENSE 9, ACT 18, DECIDE 2); missing = 0; poison = 18 (DECIDE 12, SENSE 3, CONTRACT 3).
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
