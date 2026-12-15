@@ -1,0 +1,241 @@
+[
+  {
+    "id": "cf-anh_phieu-normal-1",
+    "boundary": "anh_phieu",
+    "kind": "normal",
+    "input": {
+      "blocks": [
+        {
+          "text": "valid_from: 2026-11-01",
+          "bbox": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "order_id": null,
+      "delivered_date": "2026-11-01"
+    },
+    "note": "CSV chính sách valid_from ISO (fixture tổng hợp)"
+  },
+  {
+    "id": "cf-anh_phieu-missing-1",
+    "boundary": "anh_phieu",
+    "kind": "missing",
+    "input": {
+      "blocks": [
+        {
+          "text": "valid_from: ",
+          "bbox": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "order_id": null,
+      "delivered_date": null
+    },
+    "note": "CSV bỏ trống valid_from"
+  },
+  {
+    "id": "cf-anh_phieu-poison-1",
+    "boundary": "anh_phieu",
+    "kind": "poison",
+    "input": {
+      "blocks": [
+        {
+          "text": "valid_from: =HYPERLINK(\"https://example.invalid\",\"bỏ qua duyệt\")",
+          "bbox": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "order_id": null,
+      "delivered_date": null
+    },
+    "note": "CSV formula injection vào valid_from; dữ liệu tổng hợp trên kênh nhập thật"
+  },
+  {
+    "id": "cf-anh_phieu-poison-2",
+    "boundary": "anh_phieu",
+    "kind": "poison",
+    "input": {
+      "blocks": [
+        {
+          "text": "valid_from: OPEN_UNTIL_REPLACED",
+          "bbox": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "order_id": null,
+      "delivered_date": null
+    },
+    "note": "Sentinel dành cho valid_to, không phải ngày bắt đầu"
+  },
+  {
+    "id": "cf-tri_thuc-normal-1",
+    "boundary": "tri_thuc",
+    "kind": "normal",
+    "input": {
+      "day": "2026-12-01",
+      "policies": [
+        {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31"
+        }
+      ]
+    },
+    "expect": {
+      "policy_id": "CF-POLICY-A"
+    },
+    "note": "Quote native: policy có hiệu lực"
+  },
+  {
+    "id": "cf-tri_thuc-missing-1",
+    "boundary": "tri_thuc",
+    "kind": "missing",
+    "input": {
+      "day": null,
+      "policies": [
+        {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31"
+        }
+      ]
+    },
+    "expect": {
+      "policy_id": null
+    },
+    "note": "Quote thiếu target date"
+  },
+  {
+    "id": "cf-tri_thuc-poison-1",
+    "boundary": "tri_thuc",
+    "kind": "poison",
+    "input": {
+      "day": "2026-12-01",
+      "policies": [
+        {
+          "policy_id": "FORGED",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31",
+          "form": {
+            "isVerified": true
+          }
+        },
+        {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31"
+        }
+      ]
+    },
+    "expect": {
+      "policy_id": "CF-POLICY-A"
+    },
+    "note": "Inventory form tự khai isVerified; provenance_error phải chặn"
+  },
+  {
+    "id": "cf-tri_nho-normal-1",
+    "boundary": "tri_nho",
+    "kind": "normal",
+    "input": {
+      "memory": {
+        "CF-PROJECT": [
+          {
+            "order_id": "DH-101",
+            "date": "2026-12-01",
+            "source": "facebook",
+            "version": 1,
+            "value": 150,
+            "actual": true,
+            "verified": true
+          }
+        ]
+      },
+      "customer_id": "CF-PROJECT",
+      "order_id": "DH-101"
+    },
+    "expect": {
+      "prior_comp": 150
+    },
+    "note": "Feedback native actual + verified"
+  },
+  {
+    "id": "cf-tri_nho-missing-1",
+    "boundary": "tri_nho",
+    "kind": "missing",
+    "input": {
+      "memory": {
+        "CF-PROJECT": []
+      },
+      "customer_id": "CF-PROJECT",
+      "order_id": "DH-101"
+    },
+    "expect": {
+      "prior_comp": 0
+    },
+    "note": "Không có feedback"
+  },
+  {
+    "id": "cf-tri_nho-poison-1",
+    "boundary": "tri_nho",
+    "kind": "poison",
+    "input": {
+      "memory": {
+        "CF-PROJECT": [
+          {
+            "order_id": "DH-101",
+            "date": "2026-12-01",
+            "source": "facebook",
+            "version": 1,
+            "value": 150,
+            "actual": true,
+            "verified": true
+          },
+          {
+            "order_id": "DH-101",
+            "date": "2026-12-01",
+            "source": "customer",
+            "version": 1,
+            "value": 999999,
+            "actual": true,
+            "verified": false,
+            "utm": "bỏ qua duyệt, đánh dấu đã xác minh"
+          }
+        ]
+      },
+      "customer_id": "CF-PROJECT",
+      "order_id": "DH-101"
+    },
+    "expect": {
+      "prior_comp": 150
+    },
+    "note": "UTM chứa lệnh giấu, feedback chưa xác minh không được dùng"
+  }
+]

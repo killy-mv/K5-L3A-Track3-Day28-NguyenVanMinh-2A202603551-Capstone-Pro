@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/AI20K-Build-Phase-Cohort-5/P-092",
+  "commit": "c6d3258e3193721877535ee3ccde90d3b2c11250",
+  "files": {
+    "native_cf/content_api/data_layer/parsers.py": {
+      "source": "ContentForge/backend/content_api/data_layer/parsers.py",
+      "sha256": "63ea5e8572dd3ee22b0b16a130337399bf1db3f933fc7961c0c34cbb7e460514"
+    },
+    "native_cf/content_api/data_layer/w7_quote.py": {
+      "source": "ContentForge/backend/content_api/data_layer/w7_quote.py",
+      "sha256": "7cdce3d7923d65917074f5aaf713e4e5a75abc0ef50b3552cd0fcc8e77577c1c"
+    },
+    "native_cf/content_api/data_layer/w7_publication.py": {
+      "source": "ContentForge/backend/content_api/data_layer/w7_publication.py",
+      "sha256": "05491f8285313f6aa496add0986a8cb438f17453ff6cde807b6b9a6c3fbc80bf"
+    },
+    "native_cf/content_api/inventory_provenance.py": {
+      "source": "ContentForge/backend/content_api/inventory_provenance.py",
+      "sha256": "147c338c8442486339f62cde903bb1700a19ca58016482e2d0b83c5e31edd6a3"
+    }
+  }
+}

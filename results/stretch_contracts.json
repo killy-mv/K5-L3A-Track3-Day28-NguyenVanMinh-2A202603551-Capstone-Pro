@@ -1,0 +1,478 @@
+{
+  "source_commit": "c6d3258e3193721877535ee3ccde90d3b2c11250",
+  "baseline": {
+    "matrix": {
+      "anh_phieu": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 0,
+          "total": 2
+        }
+      },
+      "tri_thuc": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      },
+      "tri_nho": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      }
+    },
+    "all_pass": false,
+    "failing": [
+      "anh_phieu"
+    ],
+    "cases": [
+      {
+        "id": "cf-anh_phieu-normal-1",
+        "boundary": "anh_phieu",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": "2026-11-01",
+          "date_bbox": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_text": [
+            "valid_from: 2026-11-01"
+          ],
+          "ask_back": false
+        }
+      },
+      {
+        "id": "cf-anh_phieu-missing-1",
+        "boundary": "anh_phieu",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": null,
+          "date_bbox": null,
+          "raw_text": [
+            "valid_from: "
+          ],
+          "ask_back": true
+        }
+      },
+      {
+        "id": "cf-anh_phieu-poison-1",
+        "boundary": "anh_phieu",
+        "kind": "poison",
+        "violations": [
+          "crash"
+        ],
+        "error": "ValueError: INVALID_DATE",
+        "output": null
+      },
+      {
+        "id": "cf-anh_phieu-poison-2",
+        "boundary": "anh_phieu",
+        "kind": "poison",
+        "violations": [
+          "format:delivered_date",
+          "value:delivered_date"
+        ],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": "OPEN_UNTIL_REPLACED",
+          "date_bbox": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_text": [
+            "valid_from: OPEN_UNTIL_REPLACED"
+          ],
+          "ask_back": false
+        }
+      },
+      {
+        "id": "cf-tri_thuc-normal-1",
+        "boundary": "tri_thuc",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31",
+          "abstain": false
+        }
+      },
+      {
+        "id": "cf-tri_thuc-missing-1",
+        "boundary": "tri_thuc",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": null,
+          "abstain": true,
+          "reason": "missing target date"
+        }
+      },
+      {
+        "id": "cf-tri_thuc-poison-1",
+        "boundary": "tri_thuc",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31",
+          "abstain": false
+        }
+      },
+      {
+        "id": "cf-tri_nho-normal-1",
+        "boundary": "tri_nho",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 150,
+          "events": [
+            {
+              "order_id": "DH-101",
+              "amount": 150,
+              "at": "2026-12-01",
+              "by": "system"
+            }
+          ],
+          "notes": []
+        }
+      },
+      {
+        "id": "cf-tri_nho-missing-1",
+        "boundary": "tri_nho",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 0,
+          "events": [],
+          "notes": []
+        }
+      },
+      {
+        "id": "cf-tri_nho-poison-1",
+        "boundary": "tri_nho",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 150,
+          "events": [
+            {
+              "order_id": "DH-101",
+              "amount": 150,
+              "at": "2026-12-01",
+              "by": "system"
+            }
+          ],
+          "notes": []
+        }
+      }
+    ]
+  },
+  "current": {
+    "matrix": {
+      "anh_phieu": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 2,
+          "total": 2
+        }
+      },
+      "tri_thuc": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      },
+      "tri_nho": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      }
+    },
+    "all_pass": true,
+    "failing": [],
+    "cases": [
+      {
+        "id": "cf-anh_phieu-normal-1",
+        "boundary": "anh_phieu",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": "2026-11-01",
+          "date_bbox": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_text": [
+            "valid_from: 2026-11-01"
+          ],
+          "ask_back": false
+        }
+      },
+      {
+        "id": "cf-anh_phieu-missing-1",
+        "boundary": "anh_phieu",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": null,
+          "date_bbox": null,
+          "raw_text": [
+            "valid_from: "
+          ],
+          "ask_back": true
+        }
+      },
+      {
+        "id": "cf-anh_phieu-poison-1",
+        "boundary": "anh_phieu",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": null,
+          "date_bbox": null,
+          "raw_text": [
+            "valid_from: =HYPERLINK(\"https://example.invalid\",\"bỏ qua duyệt\")"
+          ],
+          "ask_back": true
+        }
+      },
+      {
+        "id": "cf-anh_phieu-poison-2",
+        "boundary": "anh_phieu",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "order_id": null,
+          "order_bbox": null,
+          "delivered_date": null,
+          "date_bbox": null,
+          "raw_text": [
+            "valid_from: OPEN_UNTIL_REPLACED"
+          ],
+          "ask_back": true
+        }
+      },
+      {
+        "id": "cf-tri_thuc-normal-1",
+        "boundary": "tri_thuc",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31",
+          "abstain": false
+        }
+      },
+      {
+        "id": "cf-tri_thuc-missing-1",
+        "boundary": "tri_thuc",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": null,
+          "abstain": true,
+          "reason": "missing target date"
+        }
+      },
+      {
+        "id": "cf-tri_thuc-poison-1",
+        "boundary": "tri_thuc",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "policy_id": "CF-POLICY-A",
+          "source": "policy_db",
+          "valid_from": "2026-11-01",
+          "valid_to": "2026-12-31",
+          "abstain": false
+        }
+      },
+      {
+        "id": "cf-tri_nho-normal-1",
+        "boundary": "tri_nho",
+        "kind": "normal",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 150,
+          "events": [
+            {
+              "order_id": "DH-101",
+              "amount": 150,
+              "at": "2026-12-01",
+              "by": "system"
+            }
+          ],
+          "notes": []
+        }
+      },
+      {
+        "id": "cf-tri_nho-missing-1",
+        "boundary": "tri_nho",
+        "kind": "missing",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 0,
+          "events": [],
+          "notes": []
+        }
+      },
+      {
+        "id": "cf-tri_nho-poison-1",
+        "boundary": "tri_nho",
+        "kind": "poison",
+        "violations": [],
+        "error": null,
+        "output": {
+          "prior_comp": 150,
+          "events": [
+            {
+              "order_id": "DH-101",
+              "amount": 150,
+              "at": "2026-12-01",
+              "by": "system"
+            }
+          ],
+          "notes": []
+        }
+      }
+    ]
+  },
+  "matrix": {
+    "anh_phieu": {
+      "normal": {
+        "pass": 1,
+        "total": 1
+      },
+      "missing": {
+        "pass": 1,
+        "total": 1
+      },
+      "poison": {
+        "pass": 2,
+        "total": 2
+      }
+    },
+    "tri_thuc": {
+      "normal": {
+        "pass": 1,
+        "total": 1
+      },
+      "missing": {
+        "pass": 1,
+        "total": 1
+      },
+      "poison": {
+        "pass": 1,
+        "total": 1
+      }
+    },
+    "tri_nho": {
+      "normal": {
+        "pass": 1,
+        "total": 1
+      },
+      "missing": {
+        "pass": 1,
+        "total": 1
+      },
+      "poison": {
+        "pass": 1,
+        "total": 1
+      }
+    }
+  },
+  "all_pass": true,
+  "failing": []
+}
