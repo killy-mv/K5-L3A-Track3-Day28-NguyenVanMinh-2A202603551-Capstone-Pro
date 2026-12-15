@@ -1,27 +1,37 @@
-"""CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
+"""CP4 · So sánh có cặp trên manifest cố định."""
 from __future__ import annotations
 
 from math import comb
 
 
 def paired_table(before: dict[str, bool], after: dict[str, bool]) -> dict[str, int]:
-    """Bảng 2×2 theo case (pass^k). Chỉ xét case có ở cả hai bên.
-
-    Khoá: both_pass, both_fail, fixed (trượt -> đạt), broken (đạt -> trượt).
-    """
-    raise NotImplementedError("compare.paired_table")
+    table = dict.fromkeys(("both_pass", "both_fail", "fixed", "broken"), 0)
+    for cid in before.keys() & after.keys():
+        b, a = before[cid], after[cid]
+        key = ("both_pass" if b else "fixed") if a else ("broken" if b else "both_fail")
+        table[key] += 1
+    return table
 
 
 def mcnemar_exact_p(fixed: int, broken: int) -> float:
-    """p-value hai phía của kiểm định McNemar chính xác (nhị thức, p = 0,5). Không có cặp lệch -> 1.0."""
-    raise NotImplementedError("compare.mcnemar_exact_p")
+    n = fixed + broken
+    if not n:
+        return 1.0
+    return min(1.0, 2 * sum(comb(n, i) for i in range(min(fixed, broken) + 1)) / (2 ** n))
 
 
 def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
-    """Luật "không dời cột gôn": cả hai lần chạy dùng đúng manifest đã đóng băng."""
-    raise NotImplementedError("compare.same_manifest")
+    return sha_before.strip() == sha_after.strip() == frozen_sha.strip()
 
 
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
-    """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
-    raise NotImplementedError("compare.compare_runs")
+    b, a = before["case_pass_hat_k"], after["case_pass_hat_k"]
+    paired = paired_table(b, a)
+    return {
+        "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
+        "paired": paired,
+        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
+        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
+        "regressed_cases": sorted(cid for cid in b.keys() & a.keys() if b[cid] and not a[cid]),
+    }
