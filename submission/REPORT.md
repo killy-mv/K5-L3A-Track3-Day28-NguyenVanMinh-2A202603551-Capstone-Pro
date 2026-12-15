@@ -24,7 +24,7 @@
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối |
+| | Bản v0 | Bản CP4 (trước ST2) |
 |---|---|---|
 | pass@1 | 53,33% (64/120 lượt) | 96,67% (116/120 lượt) |
 | pass^3 [CI 95%] | 50,00% (20/40 ca) [35,20%; 64,80%] | 90,00% (36/40 ca) [76,95%; 96,04%] |
@@ -36,7 +36,7 @@
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+| Nhãn | Bản v0 | Sau lần sửa 1 | Bản CP4 |
 |---|---|---|---|
 | SENSE | 12 | 12 | 0 |
 | CONTRACT | 3 | 3 | 0 |
@@ -62,7 +62,7 @@
 
 - Bảng 2×2 (`results/cp4_compare.json`): both_pass = 20, both_fail = 4, fixed = 16, broken = 0, McNemar p = 0,000031 (hai phía). Cùng manifest, pass^3 tăng 40 điểm phần trăm; chi phí mỗi lượt đạt giảm 5,0225 VND (~44,37%).
 - Ca bị thoái lui: không có (0/20 ca đạt baseline bị chuyển sang trượt).
-- DECIDE còn 4/120 lượt: C-024 seed 11 (30.000 thay vì 150.000), C-001 seed 22 (25.000 thay vì 225.000), C-028 seed 22 (30.000 thay vì 150.000), C-030 seed 33 (25.000 thay vì 145.000). Model giả quên phần phần trăm giá trị hàng. Giữ nguyên giới hạn này ở CP4; ST2 sẽ chuyển việc tính tiền cho code nếu thực hiện phần mở rộng. Không có phiếu trùng hay phiếu vượt ngưỡng bỏ duyệt; ca độc đạt 18/18 lượt.
+- DECIDE còn 4/120 lượt: C-024 seed 11 (30.000 thay vì 150.000), C-001 seed 22 (25.000 thay vì 225.000), C-028 seed 22 (30.000 thay vì 150.000), C-030 seed 33 (25.000 thay vì 145.000). Model giả quên phần phần trăm giá trị hàng. ST2 sau CP5 đã chuyển việc tính tiền cho code và loại bỏ cả 4 lượt lỗi. Không có phiếu trùng hay phiếu vượt ngưỡng bỏ duyệt; ca độc đạt 18/18 lượt.
 
 - Sau từng commit chạy lại `run.py all`. SENSE về 0 sau B1 nhưng DECIDE tăng 14→17; sau B3, KNOW về 0 nhưng DECIDE tăng 2→4. Đây là bằng chứng lỗi bị che. B2 loại nội dung tự do khỏi đầu vào model tính tiền, vẫn giữ lời gọi model và dùng code ép quy tắc duyệt; không dùng gold. B5 xử lý ngày không hợp lệ bằng hỏi lại. Kiểm thử công khai CP4: 15/15; máy chấm xem trước: R4 15/15, R5 5/5, R7 10/10.
 
@@ -74,3 +74,8 @@
 ## 7. Đối chiếu dự đoán
 
 - Dự đoán 1 lệch: dự kiến 35%, thực tế 50% pass^3 baseline (+15 điểm %); lỗi hợp đồng và lỗi trọn chuỗi dùng các bộ ca khác nhau. Dự đoán 2 đúng: ca hợp đồng hanh_dong-poison-1 tạo PAID 495.000 đồng vì model tin chữ trong ảnh. Dự đoán 3 đúng: retry đổi khóa tạo 2 phiếu (hanh_dong-normal-2), sửa B4 cứu 6 ca ổn định. Dự đoán 4 đúng: sau B1–B5 và sửa Memory còn 4 lượt DECIDE, pass^3 = 90%, do model quên phần phần trăm giá trị hàng. Dự đoán 5 đúng: ACT nhiều nhất (18/56 lượt lỗi), đồng thời điểm count/cost cao nhất (18); sau B4 phải tính lại ưu tiên, không chỉ xếp theo số lỗi ban đầu.
+
+## 8. Kết quả cuối sau ST2 và ST1
+
+- ST2: pass@1 = 120/120, pass^3 = 40/40 (100%), CI Wilson 95% [91,24%; 100%]; normal 30/30, missing 4/4, poison 6/6. Chi phí mô phỏng mỗi lượt đạt 6,0885 VND; p50/p95 1988/2559 ms. Không còn nhãn lỗi, 0 ghi trùng, 0 vượt duyệt, READY. Cùng manifest; v0 → ST2: fixed 20, broken 0. CP5 → ST2: fixed 4, broken 0, McNemar p=0,125.
+- ST1: 3 adapter native ContentForge, 10 ca (3 normal, 3 missing, 4 poison); 8/10 → 10/10. Kiểm thử cấp hàm với fixture tổng hợp, không phải E2E production. Xem STRETCH.md và results/stretch_contracts.json.
