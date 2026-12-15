@@ -39,4 +39,4 @@ py -3.12 evaluate.py
 
 ## Video dự phòng
 
-Chưa quay và chưa có URL. Cần Nguyễn Văn Minh quay màn hình nhịp 2–3 (hoặc toàn bộ demo dưới 6 phút), tải lên Drive/YouTube và cung cấp URL có quyền xem trước khi nộp.
+- Video demo bản có tiếng do học viên cung cấp: https://drive.google.com/file/d/1pv_BDtoXgdZ_MpfzlUooQvusq9nhj0Bf/view?usp=drive_link
