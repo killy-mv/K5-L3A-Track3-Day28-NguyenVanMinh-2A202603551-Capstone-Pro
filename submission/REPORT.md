@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 53,33% (64/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 50,00% (20/40 ca) [35,20%; 64,80%] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 53,33% (16/30) / 100% (4/4) / 0% (0/6) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11,3209 (tổng 724,536 VND) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1.899 / 2.559 ms | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1 (35%), pass^3 thực tế là 50%, cao hơn 15 điểm phần trăm. Tỉ lệ đạt hợp đồng riêng lẻ là 73,08% nhưng pass^3 trọn chuỗi chỉ 50%; không thể coi các tỉ lệ này là xác suất độc lập vì chúng dùng hai bộ ca khác nhau. Pass@1 cao hơn pass^3 3,33 điểm phần trăm; 64 lượt đạt gồm 60 lượt của 20 ca ổn định và 4 lượt của các ca không ổn định. Ca độc đạt 0/6 ở cả ba seed. Đo trên manifest `32bb05ea`, 40 ca, seed 11/22/33; chi phí và độ trễ là mô phỏng.
 
 ## 4. Quy lỗi (CP3)
 
